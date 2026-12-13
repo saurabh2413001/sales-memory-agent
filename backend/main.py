@@ -24,7 +24,6 @@ app.add_middleware(
 def startup() -> None:
     db.init_db()
 
-
 def _create_interaction(payload: InteractionCreate) -> dict:
     prospect = db.upsert_prospect(payload)
     interaction = db.create_interaction(payload, prospect["id"], prospect["deal_id"])
